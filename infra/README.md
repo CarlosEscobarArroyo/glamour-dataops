@@ -133,9 +133,6 @@ Se dispara con cambios en `infra/`.
   falla. El canal de correo se crea a mano en cada proyecto, con el nombre `Correo`,
   para que la dirección no quede en el repo; Terraform lo busca por ese nombre y
   falla si no existe.
-- **Datadog** (`datadog.tf`): la cuenta `sa-datadog-<ambiente>` con la que Datadog
-  lee las métricas. Después del apply hay que agregarla a mano en la integración de
-  Google Cloud de Datadog.
 
 ## Datos personales
 
