@@ -18,8 +18,7 @@ infra/
 │   ├── bigquery/         Datasets staging, validation y dimensional, con sus accesos.
 │   ├── gobierno/         Policy tag y enmascarado de los datos personales de las vendedoras.
 │   ├── orchestration/    Cloud Workflows y Cloud Scheduler (5:00 a. m., Lima).
-│   ├── alertas/          Alertas por correo: pipeline fallido y memoria de OpenMetadata.
-│   └── openmetadata/     VM para OpenMetadata con IP fija; interfaz pública, SSH por IAP.
+│   └── alertas/          Alerta por correo: pipeline fallido.
 └── environments/
     ├── dev/              glamour-dataops-dev  (rama dev)
     └── prd/             glamour-dataops-prd (rama prd)
@@ -128,31 +127,15 @@ Se dispara con cambios en `infra/`.
   publica [`orchestration.yml`](../.github/workflows/orchestration.yml).
   El flujo recibe por `sys.get_env` los nombres de los Jobs, del bucket y de los datasets.
 
-## OpenMetadata
-
-Se crea donde `openmetadata = true` en `terraform.tfvars` (dev y prd, una VM por
-ambiente).
-Terraform solo crea la VM con una IP fija; Docker y OpenMetadata se instalan a
-mano, entrando con el comando del output `openmetadata_ssh`.
-
-La interfaz queda en la dirección del output `openmetadata_url`, abierta a todo
-internet por HTTP: hay que cambiar la contraseña del usuario `admin` apenas se
-instale. El SSH solo entra por IAP.
-
-Los metadatos viven en el disco de la VM: si Terraform la recrea o la destruye,
-se pierden.
-
 ## Monitoreo
 
 - **Alertas** (`modules/alertas`): avisan por correo si una ejecución del workflow
-  falla y si la VM de OpenMetadata pasa de 14 GiB de memoria. El canal de correo se
-  crea a mano en cada proyecto, con el nombre `Correo`, para que la dirección no
-  quede en el repo; Terraform lo busca por ese nombre y falla si no existe.
+  falla. El canal de correo se crea a mano en cada proyecto, con el nombre `Correo`,
+  para que la dirección no quede en el repo; Terraform lo busca por ese nombre y
+  falla si no existe.
 - **Datadog** (`datadog.tf`): la cuenta `sa-datadog-<ambiente>` con la que Datadog
   lee las métricas. Después del apply hay que agregarla a mano en la integración de
   Google Cloud de Datadog.
-- La API key del agente de Datadog de la VM va en el secreto
-  `datadog-openmetadata-<ambiente>-api-key`; Terraform lo crea vacío.
 
 ## Datos personales
 
