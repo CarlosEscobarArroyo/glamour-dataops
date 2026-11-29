@@ -49,7 +49,6 @@ locals {
     "roles/artifactregistry.admin",
     "roles/bigquery.admin",
     "roles/cloudscheduler.admin",
-    "roles/compute.instanceAdmin.v1", # VM de OpenMetadata
     "roles/compute.networkAdmin",
     "roles/compute.securityAdmin", # reglas de firewall (networkAdmin no las incluye)
     # Policy tag de los datos personales.

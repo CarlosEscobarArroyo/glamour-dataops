@@ -12,7 +12,7 @@ Automatizar y gobernar el flujo de datos comerciales desde la base de datos tran
 * **Almacenamiento desacoplado e inmutable:** Respaldo histórico en formato Parquet sobre Cloud Storage (*Landing Zone*) y capas analíticas en BigQuery (*Staging* y *Modelo Dimensional*).
 * **Control de calidad automatizado:** Validación de datos mediante *suites* de **Great Expectations** antes de permitir la publicación de indicadores.
 * **Orquestación serverless:** Ejecución programada, control de errores y detención ante fallos mediante **Cloud Workflows** y **Cloud Run Jobs**.
-* **Gobierno y Observabilidad:** Linaje y diccionario de datos en **OpenMetadata**, con monitoreo y alertas centralizadas en **Cloud Logging**, **Cloud Monitoring** y **Datadog**.
+* **Gobierno y Observabilidad:** Enmascarado de datos personales con **BigQuery Policy Tags**, con monitoreo y alertas centralizadas en **Cloud Logging**, **Cloud Monitoring** y **Datadog**.
 
 ---
 
@@ -72,10 +72,9 @@ publicar el modelo. Gobierno aún no está implementado.
   * `extraction/`: Pruebas unitarias del extractor.
   * `quality/`: Pruebas unitarias de configuración, contratos, resultados y publicación de Data Docs, sin acceder a GCP.
   * `transformation/`: Pruebas de los archivos SQL y de `ref_ubigeo.csv`, sin acceder a BigQuery.
-* **`governance/`** — Documentación base y configuración de OpenMetadata
+* **`governance/`** — Documentación base de gobierno de datos
   * `data_dictionary.md`: Diccionario de datos de tablas y columnas.
   * `metrics_glossary.md`: Definición oficial de indicadores comerciales (ej. Ventas).
-  * `openmetadata/`: Conectores e ingesta de metadatos y linaje.
 * **`README.md`** — Documentación general del repositorio.
 
 ---
@@ -89,7 +88,7 @@ publicar el modelo. Gobierno aún no está implementado.
 | **Cómputo Serverless** | Google Cloud Run Jobs, Artifact Registry |
 | **Almacenamiento y Transformación** | Google Cloud Storage (Parquet), BigQuery, SQL, Python |
 | **Calidad de Datos** | Great Expectations |
-| **Gobierno y Metadatos** | OpenMetadata, BigQuery Policy Tags (Data Masking) |
+| **Gobierno y Metadatos** | BigQuery Policy Tags (Data Masking) |
 | **Observabilidad y Alertas** | Cloud Logging, Cloud Monitoring, Datadog |
 | **Consumo Analítico** | Looker Studio |
 
