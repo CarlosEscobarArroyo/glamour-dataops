@@ -12,7 +12,7 @@ Automatizar y gobernar el flujo de datos comerciales desde la base de datos tran
 * **Almacenamiento desacoplado e inmutable:** Respaldo histórico en formato Parquet sobre Cloud Storage (*Landing Zone*) y capas analíticas en BigQuery (*Staging* y *Modelo Dimensional*).
 * **Control de calidad automatizado:** Validación de datos mediante *suites* de **Great Expectations** antes de permitir la publicación de indicadores.
 * **Orquestación serverless:** Ejecución programada, control de errores y detención ante fallos mediante **Cloud Workflows** y **Cloud Run Jobs**.
-* **Gobierno y Observabilidad:** Enmascarado de datos personales con **BigQuery Policy Tags**, con monitoreo y alertas centralizadas en **Cloud Logging**, **Cloud Monitoring** y **Datadog**.
+* **Gobierno y Observabilidad:** Enmascarado de datos personales con **BigQuery Policy Tags**, con monitoreo y alertas centralizadas en **Cloud Logging** y **Cloud Monitoring**.
 
 ---
 
@@ -89,7 +89,7 @@ publicar el modelo. Gobierno aún no está implementado.
 | **Almacenamiento y Transformación** | Google Cloud Storage (Parquet), BigQuery, SQL, Python |
 | **Calidad de Datos** | Great Expectations |
 | **Gobierno y Metadatos** | BigQuery Policy Tags (Data Masking) |
-| **Observabilidad y Alertas** | Cloud Logging, Cloud Monitoring, Datadog |
+| **Observabilidad y Alertas** | Cloud Logging, Cloud Monitoring |
 | **Consumo Analítico** | Looker Studio |
 
 ---
@@ -198,7 +198,7 @@ Imagen de prd: reconstruirla al hacer merge a `prd` o copiar la validada en dev.
 * **Responsable de Negocio:** Definición y validación de reglas de indicadores comerciales y criterios de aceptación.
 * **Responsable de Ingeniería de Datos:** Mantenimiento del pipeline ELT (Python/SQL), integración entre MariaDB, Cloud Storage y BigQuery, e infraestructura en Terraform.
 * **Responsable de Calidad de Datos:** Definición y supervisión de *suites* de validación en Great Expectations.
-* **Operación de Plataforma:** Supervisión de ejecuciones en Cloud Scheduler/Workflows y atención de alertas en Cloud Monitoring y Datadog.
+* **Operación de Plataforma:** Supervisión de ejecuciones en Cloud Scheduler/Workflows y atención de alertas en Cloud Monitoring.
 * **Consumidores Analíticos:** Gerencia y coordinadoras mediante paneles en Looker Studio.
 * **Protección de Datos Sensibles (PII):** Cero credenciales en código (uso de **Google Secret Manager**). Los archivos crudos en Cloud Storage están restringidos a las cuentas de servicio del pipeline y las columnas sensibles en BigQuery cuentan con **Policy Tags y Enmascaramiento Dinámico (SHA-256)**.
 

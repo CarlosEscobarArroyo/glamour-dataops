@@ -109,9 +109,8 @@ Google iniciadas y un enlace devuelve un error de permisos, agregar
 
 ## Señales para Observabilidad
 
-El Job no envía avisos. Según el informe, Cloud Logging recoge sus registros y
-Datadog centraliza las alertas ante un rechazo de calidad (frente de
-Observabilidad). El Job escribe una línea JSON por evento, con `severity` para que
+El Job no envía avisos. Según el informe, Cloud Logging recoge sus registros
+(frente de Observabilidad). El Job escribe una línea JSON por evento, con `severity` para que
 Cloud Logging le asigne el nivel:
 
 | Evento | `severity` | Cuándo | Campos útiles |
